@@ -1,4 +1,4 @@
-import { LitElement, html } from '../../src/lib/lit-all.min.js';
+import { LitElement, html } from '../lib/lit-all.min.js';
 import { sitePageStyles } from './site-page.style.js';
 
 class SitePage extends LitElement {
@@ -26,7 +26,7 @@ class SitePage extends LitElement {
 
   render() {
     return html`
-      <div class="link" @click=${this.handleClick}>
+      <div class="link" @click=${this.handleClick} ?open=${this.open}>
         ${this.name}
       </div>
       <div class="page-content" ?open=${this.open}>

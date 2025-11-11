@@ -1,4 +1,4 @@
-import { css } from '../../src/lib/lit-all.min.js';
+import { css } from '../lib/lit-all.min.js';
 
 export const sitePageStyles = css`
   :host {
@@ -13,6 +13,11 @@ export const sitePageStyles = css`
   .link:hover {
     color: var(--color-text-light);
     text-shadow: 0 0 0.6rem var(--color-glow-cyan);
+  }
+
+  .link[open] {
+    color: var(--color-accent-cyan);
+    text-shadow: 0.2rem 0.4rem 0.9rem var(--color-glow-cyan);
   }
 
   .page-content {

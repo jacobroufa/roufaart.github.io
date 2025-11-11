@@ -105,6 +105,15 @@ img-wrapper {
     justify-content: center;
 }
 
+.grid-container .grid-title {
+    grid-column: 1 / -1;
+    margin: 2.1rem 0 1.4rem 0;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--color-text-primary);
+    text-align: center;
+}
+
 /* Glitch artifact styles */
 .glitch-artifact {
     position: fixed;

@@ -1,4 +1,4 @@
-import { LitElement, html } from '../../src/lib/lit-all.min.js';
+import { LitElement, html } from '../lib/lit-all.min.js';
 import { glitchImgStyles } from './glitch-img.style.js';
 
 class GlitchImg extends LitElement {
@@ -6,19 +6,25 @@ class GlitchImg extends LitElement {
 
   static properties = {
     src: { type: String },
-    alt: { type: String }
+    alt: { type: String },
+    background: { type: String }
   };
 
   constructor() {
     super();
     this.src = '';
     this.alt = '';
+    this.background = '';
     this.animationTimeouts = [];
     this.artifactInterval = null;
   }
 
   firstUpdated() {
     this.setupEventListeners();
+
+    if (this.background) {
+      this.shadowRoot.querySelector('.main-img').style.background = this.background;
+    }
   }
 
   disconnectedCallback() {

@@ -1,4 +1,4 @@
-import { css } from '../../src/lib/lit-all.min.js';
+import { css } from '../lib/lit-all.min.js';
 
 export const modalImgStyles = css`
   :host {
@@ -12,6 +12,7 @@ export const modalImgStyles = css`
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 3;
   }
 
   :host([open]) {
@@ -89,7 +90,7 @@ export const modalImgStyles = css`
     background: var(--color-bg-secondary);
     border-left: 0.07rem solid var(--color-border-light);
     overflow-y: auto;
-    padding: 1.4rem 1.1rem;
+    padding: 0.8rem 0.4rem;
     display: flex;
     flex-direction: column;
     gap: 0;
@@ -97,8 +98,14 @@ export const modalImgStyles = css`
     flex-shrink: 0;
   }
 
-  .thumbnail {
+  .thumbnail-container {
+    flex-shrink: 0;
+    margin: 0 auto 1.1rem;
     width: 7.1rem;
+  }
+
+  .thumbnail {
+    width: 100%;
     height: auto;
     object-fit: cover;
     border-radius: 0.4rem;
@@ -106,8 +113,8 @@ export const modalImgStyles = css`
     transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
     border: 0.2rem solid transparent;
     box-shadow: 0 0.1rem 0.6rem var(--color-shadow-light);
-    flex-shrink: 0;
-    margin-bottom: 0.9rem;
+    display: block;
+    margin-bottom: 0.4rem;
   }
 
   .thumbnail:hover {
@@ -120,6 +127,29 @@ export const modalImgStyles = css`
     border-color: var(--color-accent-cyan);
     opacity: 1;
     box-shadow: 0.2rem 0.4rem 0.9rem var(--color-glow-cyan);
+  }
+
+  .thumbnail-title {
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    padding: 1.1rem 0.7rem 0.7rem 0.7rem;
+    margin-bottom: 0.7rem;
+    border-bottom: 0.1rem solid var(--color-border-light);
+    opacity: 0.8;
+  }
+
+  .thumbnail-description {
+    color: var(--color-text-primary);
+    font-size: 0.8rem;
+    font-weight: 400;
+    text-align: center;
+    line-height: 1.3;
+    opacity: 0.7;
+    padding: 0 0.2rem;
+    word-wrap: break-word;
+    hyphens: auto;
   }
 
   .modal-content {
@@ -135,10 +165,10 @@ export const modalImgStyles = css`
 
   .modal-image {
     display: block;
-    max-height: 100vh;
-    max-width: 100vw;
     width: auto;
     height: auto;
+    max-width: 100%;
+    max-height: 100%;
     object-fit: contain;
   }
 
@@ -153,7 +183,7 @@ export const modalImgStyles = css`
     color: var(--color-text-light);
     font-size: 1.1rem;
     line-height: 1.5;
-    max-height: 15vh;
+    max-height: 40vh;
     overflow-y: auto;
   }
 
@@ -176,6 +206,7 @@ export const modalImgStyles = css`
       flex-direction: column;
       height: 100%;
       padding: 0;
+      justify-content: start;
     }
 
     .thumbnail-sidebar {
@@ -190,27 +221,51 @@ export const modalImgStyles = css`
       padding: 0.7rem 1.1rem;
       order: 1;
       flex-shrink: 0;
+      align-items: center;
     }
 
-    .thumbnail {
+    .thumbnail-container {
       flex-shrink: 0;
       margin-right: 0.7rem;
       margin-bottom: 0;
+      width: 7.1rem;
+    }
+
+    .thumbnail {
+      width: 100%;
+      margin-bottom: 0.3rem;
+      margin-right: 0;
+    }
+
+    .thumbnail-title {
+      font-size: 0.9rem;
+      padding: 0.7rem 0.5rem 0.5rem 0.5rem;
+      margin-right: 0.7rem;
+      margin-bottom: 0;
+      border-bottom: none;
+      border-right: 0.1rem solid var(--color-border-light);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .thumbnail-description {
+      display: none;
     }
 
     .modal-image {
-      flex: 1;
-      max-height: none;
-      height: auto;
-      object-fit: contain;
       width: 100%;
+      object-fit: cover;
+      flex: 1 2 auto;
+      max-height: max-content;
     }
 
     .modal-description {
       position: static;
-      flex-shrink: 0;
-      height: 25vh;
-      max-height: 15rem;
+      flex: 1;
+      height: max-content;
+      max-height: 100%;
       width: 100%;
       background: var(--color-bg-overlay);
       backdrop-filter: blur(0.7rem);

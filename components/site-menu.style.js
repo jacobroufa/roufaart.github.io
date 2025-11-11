@@ -1,4 +1,4 @@
-import { css } from '../../src/lib/lit-all.min.js';
+import { css } from '../lib/lit-all.min.js';
 
 export const siteMenuStyles = css`
   :host {

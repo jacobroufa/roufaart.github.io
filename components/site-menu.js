@@ -1,4 +1,4 @@
-import { LitElement, html } from '../../src/lib/lit-all.min.js';
+import { LitElement, html } from '../lib/lit-all.min.js';
 import { siteMenuStyles } from './site-menu.style.js';
 
 class SiteMenu extends LitElement {
